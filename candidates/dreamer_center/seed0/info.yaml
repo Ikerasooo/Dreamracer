@@ -1,0 +1,9 @@
+name: "Dreamer center (seed 0)"
+type: dreamer
+logdir: lifelong_18runs_20260326_114359/ll_center_progress_spm10000_preload
+checkpoint: selected_checkpoint/checkpoint_152152   # ckpt dir (contains 'latest'); relative to logdir
+reward_mode: modern
+notes: "Lifelong center_progress spm10000 preload, ORIG seed0 (selection harness pick)"
+
+max_throttle: 4.0
+action_repeat: 2

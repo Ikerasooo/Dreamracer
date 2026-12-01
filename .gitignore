@@ -1,0 +1,30 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Training and evaluation outputs (default output root and run artefacts)
+runs/
+*.ckpt/
+replay/
+*.tfevents.*
+metrics.jsonl
+eval_results/
+img_dumps/
+trajectories/
+.gazebo_ready
+
+# Editors / OS / local tools
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+.DS_Store

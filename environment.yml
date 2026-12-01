@@ -1,0 +1,41 @@
+# Conda environment used for the thesis experiments (Ubuntu 24.04, Python 3.12,
+# NVIDIA GPU with CUDA 12). Versions are those of the original environment; the
+# environment has not yet been re-created from this file on a clean machine.
+# ROS 2 Jazzy (rclpy and message packages) is provided by the system installation:
+# source /opt/ros/jazzy/setup.bash before running any script.
+name: deepracer_env
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - scipy=1.16.3
+  - shapely=2.1.2
+  - pip
+  - pip:
+      - numpy==1.26.4
+      # DreamerV3 (vendored in dreamerv3/)
+      - jax[cuda12]==0.4.33
+      - chex==0.1.90
+      - einops==0.8.1
+      - elements==3.20.0
+      - granular==0.21.0
+      - ninjax==3.6.2
+      - optax==0.2.5
+      - portal==3.7.3
+      - jaxtyping==0.3.3
+      - scope==0.6.3
+      - colored-traceback==0.4.2
+      - cloudpickle==3.1.2
+      - msgpack==1.1.2
+      - tqdm==4.67.1
+      - ruamel.yaml==0.18.16
+      # PPO baseline
+      - torch==2.9.1
+      - stable-baselines3==2.7.0
+      - tensorboard==2.20.0
+      # Environment, tools and evaluation
+      - gymnasium==1.2.2
+      - PyYAML==6.0.3
+      - pillow==12.0.0
+      - matplotlib==3.10.7
+      - pytest

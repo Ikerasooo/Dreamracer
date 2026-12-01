@@ -1,0 +1,17 @@
+# Eval Suite: eval_med_2
+# Tier: medium | Style: mixed | Desired length: 50.0m
+x=-15.7814
+y=6.2598
+z=0.05
+yaw=0.7434
+heading_deg=42.6
+track_length=89.56
+seed=20002
+style=mixed
+tier=medium
+track_width=1.20
+desired_length=50.00
+min_x=-17.9037
+max_x=17.2219
+min_y=-12.2410
+max_y=14.5481

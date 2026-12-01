@@ -1,0 +1,14 @@
+# Imported F1 Track: f1_Catalunya
+x=9.3640
+y=5.4349
+z=0.05
+yaw=-2.1436
+heading_deg=-122.8
+track_length=124.98
+source=f1tenth_racetracks/Catalunya/Catalunya_centerline.csv
+scale=0.300
+track_width=1.20
+min_x=-13.4492
+max_x=13.8306
+min_y=-15.1908
+max_y=17.1317

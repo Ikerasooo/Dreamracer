@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<robot name="racecar" xmlns:xacro="http://www.ros.org/wiki/xacro">
+<!--
+  camera_update_rate (Hz) of the RGB camera. Default 30, used by all
+  reported DreamerV3 and PPO runs; lower rates (e.g. 15 Hz, as in the ROS1
+  reference implementation) can be set for PPO experiments that skip the
+  frame wait.
+-->
+<xacro:arg name="camera_update_rate" default="30"/>
+<!--
+  ppo_joint_actuators (experimental, default false). When "true", the
+  Harmonic AckermannSteering plugin is replaced with six joint-level
+  controllers (4 wheel velocity + 2 steering position) using gz-sim's
+  JointController and JointPositionController plugins in force/torque mode,
+  mirroring the ROS1 reference racecar_control.yaml: effort_controllers/
+  JointVelocityController (Kp=1.0 rear, 0.5 front) + JointPositionController
+  (Kp=1.0, Kd=0.5). Each joint is controlled independently; there is no
+  acceleration cap, no internal velocity loop and no plugin-level
+  kinematics. The env splits the action into six per-joint set-points
+  (EnvConfig.actuator_mode == "joint_pid").
+-->
+<xacro:arg name="ppo_joint_actuators" default="false"/>
+
+<gazebo reference="chassis">
+  <mu1>0.0</mu1>
+  <mu2>0.0</mu2>
+  <material>Gazebo/Green</material>
+</gazebo>
+
+<gazebo reference="left_rear_wheel">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <material>Gazebo/Black</material>
+</gazebo>
+
+<gazebo reference="right_rear_wheel">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <material>Gazebo/Black</material>
+</gazebo>
+
+<gazebo reference="left_front_wheel">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <material>Gazebo/Black</material>
+</gazebo>
+
+<gazebo reference="right_front_wheel">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <material>Gazebo/Black</material>
+</gazebo>
+
+<gazebo>
+    <xacro:unless value="$(arg ppo_joint_actuators)">
+      <!-- Default actuator: Harmonic AckermannSteering plugin. -->
+      <!-- Reads geometry_msgs/Twist on /cmd_vel and enforces velocity and -->
+      <!-- acceleration caps internally. Used by all reported runs. -->
+      <plugin
+        filename="gz-sim-ackermann-steering-system"
+        name="gz::sim::systems::AckermannSteering">
+        <left_joint>left_front_wheel_joint</left_joint>
+        <right_joint>right_front_wheel_joint</right_joint>
+        <left_steering_joint>left_steering_hinge_joint</left_steering_joint>
+        <right_steering_joint>right_steering_hinge_joint</right_steering_joint>
+        <kingpin_width>0.39</kingpin_width>
+        <steering_limit>0.785</steering_limit>
+        <wheel_base>0.32</wheel_base>
+        <wheel_separation>0.39</wheel_separation>
+        <wheel_radius>0.03</wheel_radius>
+        <!-- Velocity/acceleration caps (3.0 m/s, 3.0 m/s^2) used for all DreamerV3
+             training runs and the final benchmark. The PPO seed-42 run was most
+             likely trained with caps of 4.0 (inferred from the edit history);
+             PPO stays below ~1.5 m/s (throttle_scale 0.3). -->
+        <min_velocity>-3.0</min_velocity>
+        <max_velocity>3.0</max_velocity>
+        <min_acceleration>-3.0</min_acceleration>
+        <max_acceleration>3.0</max_acceleration>
+        <topic>/cmd_vel</topic>
+      </plugin>
+    </xacro:unless>
+
+    <xacro:if value="$(arg ppo_joint_actuators)">
+      <!-- Experimental actuator (ppo_joint_actuators): 6 joint-level PID -->
+      <!-- controllers, mirroring the ROS1 reference racecar_control.yaml. -->
+      <!-- - 4 wheel velocity controllers (Kp=1.0 rear, 0.5 front), use_force_commands=true -->
+      <!--   → PID computes torque to track the velocity setpoint, like ROS1's -->
+      <!--   effort_controllers/JointVelocityController. -->
+      <!-- - 2 steering position controllers (Kp=1.0, Kd=0.5), default force mode -->
+      <!--   → PID computes torque to track the position setpoint, like ROS1's -->
+      <!--   effort_controllers/JointPositionController. -->
+      <!-- Setpoints arrive as std_msgs/Float64 on per-joint topics. The env's -->
+      <!-- _send_action splits the (steer, throttle) action into six setpoints. -->
+      <plugin filename="gz-sim-joint-controller-system"
+              name="gz::sim::systems::JointController">
+        <joint_name>left_rear_wheel_joint</joint_name>
+        <topic>/racecar/left_rear_wheel/cmd_vel</topic>
+        <use_force_commands>true</use_force_commands>
+        <p_gain>1.0</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system"
+              name="gz::sim::systems::JointController">
+        <joint_name>right_rear_wheel_joint</joint_name>
+        <topic>/racecar/right_rear_wheel/cmd_vel</topic>
+        <use_force_commands>true</use_force_commands>
+        <p_gain>1.0</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system"
+              name="gz::sim::systems::JointController">
+        <joint_name>left_front_wheel_joint</joint_name>
+        <topic>/racecar/left_front_wheel/cmd_vel</topic>
+        <use_force_commands>true</use_force_commands>
+        <p_gain>0.5</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system"
+              name="gz::sim::systems::JointController">
+        <joint_name>right_front_wheel_joint</joint_name>
+        <topic>/racecar/right_front_wheel/cmd_vel</topic>
+        <use_force_commands>true</use_force_commands>
+        <p_gain>0.5</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.0</d_gain>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system"
+              name="gz::sim::systems::JointPositionController">
+        <joint_name>left_steering_hinge_joint</joint_name>
+        <topic>/racecar/left_steering_hinge/cmd_pos</topic>
+        <p_gain>1.0</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.5</d_gain>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system"
+              name="gz::sim::systems::JointPositionController">
+        <joint_name>right_steering_hinge_joint</joint_name>
+        <topic>/racecar/right_steering_hinge/cmd_pos</topic>
+        <p_gain>1.0</p_gain>
+        <i_gain>0.0</i_gain>
+        <d_gain>0.5</d_gain>
+      </plugin>
+    </xacro:if>
+
+    <plugin filename="gz-sim-joint-state-publisher-system"
+      name="gz::sim::systems::JointStatePublisher">
+    </plugin>
+
+    <plugin
+        filename="gz-sim-odometry-publisher-system"
+        name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>world</odom_frame>
+        <robot_base_frame>chassis</robot_base_frame>
+        <dimensions>3</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-pose-publisher-system"
+      name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>true</publish_link_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <static_publisher>true</static_publisher>
+      <static_update_frequency>1</static_update_frequency>
+    </plugin>
+</gazebo>
+
+<gazebo reference="camera_link">
+  <sensor name="zed_camera_left_sensor" type="camera">
+    <pose>0 0 0 0 0 0</pose>
+    <update_rate>$(arg camera_update_rate)</update_rate>
+    <camera>
+      <horizontal_fov>1.13</horizontal_fov>
+      <image>
+        <width>640</width>
+        <height>480</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.02</near>
+        <far>300</far>
+      </clip>
+    </camera>
+    <always_on>1</always_on>
+    <visualize>true</visualize>
+    <topic>camera/image_raw</topic>
+  </sensor>
+</gazebo>
+
+</robot>

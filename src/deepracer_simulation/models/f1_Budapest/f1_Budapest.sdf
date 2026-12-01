@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<model name="f1_Budapest">
+  <static>true</static>
+  <link name="ground_plane">
+    <pose>-1.749140150299569 2.177323860553477 0 0 0 0</pose>
+    <collision name="collision">
+      <geometry>
+        <box><size>36.826795625167804 40.585449595717165 0.01</size></box>
+      </geometry>
+      <surface>
+        <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        <contact><ode><kp>1e6</kp><kd>100</kd><min_depth>0.001</min_depth><max_vel>0.01</max_vel></ode></contact>
+      </surface>
+    </collision>
+  </link>
+  <link name="track_visual">
+    <pose>0 0 0 0 0 0</pose>
+    <visual name="visual">
+      <geometry>
+        <mesh><uri>package://deepracer_simulation/meshes/f1_Budapest/f1_Budapest.dae</uri></mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+</sdf>

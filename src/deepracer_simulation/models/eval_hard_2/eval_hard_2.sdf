@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<model name="eval_hard_2">
+  <static>true</static>
+  <link name="ground_plane">
+    <pose>0.7396116458162592 2.8200564604320935 0 0 0 0</pose>
+    <collision name="collision">
+      <geometry>
+        <box><size>56.292027863752594 47.38799206379008 0.01</size></box>
+      </geometry>
+      <surface>
+        <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        <contact><ode><kp>1e6</kp><kd>100</kd><min_depth>0.001</min_depth><max_vel>0.01</max_vel></ode></contact>
+      </surface>
+    </collision>
+  </link>
+  <link name="track_visual">
+    <pose>0 0 0 0 0 0</pose>
+    <visual name="visual">
+      <geometry>
+        <mesh><uri>package://deepracer_simulation/meshes/eval_hard_2/eval_hard_2.dae</uri></mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+</sdf>

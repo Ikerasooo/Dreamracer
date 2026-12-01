@@ -1,0 +1,10 @@
+name: "Dreamer baseline (seed 0)"
+type: dreamer
+logdir: baseline_singlemap_200k_complete/20260427_211426_procedural_track_thr4.0_rcomplete_lap3
+checkpoint: checkpoint.ckpt   # ckpt dir (contains 'latest'); relative to logdir
+reward_mode: modern
+notes: "Single-map 200k complete, ORIG seed0"
+# Baseline has no selection harness -> last saved checkpoint (checkpoint.ckpt), matching the seed123 baseline.
+
+max_throttle: 4.0
+action_repeat: 2

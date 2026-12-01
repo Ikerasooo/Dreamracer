@@ -1,0 +1,9 @@
+name: "Dreamer speed (seed 0)"
+type: dreamer
+logdir: lifelong_18runs_20260326_114359/ll_speed_spm10000_preload
+checkpoint: selected_checkpoint/checkpoint_193016   # ckpt dir (contains 'latest'); relative to logdir
+reward_mode: modern
+notes: "Lifelong speed spm10000 preload, ORIG seed0 (selection harness pick)"
+
+max_throttle: 4.0
+action_repeat: 2

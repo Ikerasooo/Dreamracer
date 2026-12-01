@@ -1,0 +1,14 @@
+# Procedural Track Spawn Info
+x=-9.5752
+y=2.2718
+z=0.05
+yaw=1.9793
+heading_deg=113.4
+track_length=52.61
+seed=7201
+style=technical
+# Track bounds for collision plane
+min_x=-10.6426
+max_x=11.7296
+min_y=-6.7719
+max_y=7.5076

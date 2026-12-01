@@ -1,0 +1,17 @@
+# Eval Suite: eval_easy_3
+# Tier: easy | Style: mixed | Desired length: 40.0m
+x=5.4205
+y=-20.1728
+z=0.05
+yaw=-2.9949
+heading_deg=-171.6
+track_length=98.20
+seed=10003
+style=mixed
+tier=easy
+track_width=1.20
+desired_length=40.00
+min_x=-11.0045
+max_x=12.0711
+min_y=-20.8451
+max_y=20.1094

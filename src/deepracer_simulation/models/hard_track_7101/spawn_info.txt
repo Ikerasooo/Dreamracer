@@ -1,0 +1,15 @@
+# Hard Procedural v2: hard_track_7101
+x=6.1838
+y=-0.1139
+z=0.05
+yaw=-1.4513
+heading_deg=-83.2
+track_length=60.07
+seed=7101
+style=mixed
+category=hard_v2
+track_width=1.20
+min_x=-10.0137
+max_x=11.0641
+min_y=-7.8318
+max_y=10.4635

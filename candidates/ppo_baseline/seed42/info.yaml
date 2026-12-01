@@ -1,0 +1,22 @@
+name: "PPO baseline (seed 42)"
+type: ppo
+checkpoint: ppo_v5/checkpoints/ppo_2022_april_open_legacy_ppo_125000_steps.zip
+reward_mode: legacy_ppo
+notes: "ORIG seed42; peak BEFORE post-125k collapse -> 125k checkpoint (3 laps deterministic)"
+
+# --- Inference config: EXACTLY the v5 training pipeline (run_ppo_v5.sh) ---
+max_throttle: 5.0
+min_throttle: 0.0
+throttle_scale: 0.3
+steering_mode: angle
+max_steering_angle: 0.785
+image_size: "120,160"
+image_resize_method: bilinear
+step_duration: 0.05
+action_repeat: 1
+pause_physics_per_step: true
+skip_frame_wait: true
+max_realistic_speed_mps: 2.0
+ppo_movement_threshold: 0.5
+rescale_action: true
+frame_stack: 4

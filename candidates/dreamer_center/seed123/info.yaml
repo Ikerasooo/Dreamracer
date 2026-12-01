@@ -1,0 +1,10 @@
+name: "Dreamer center (seed 123)"
+type: dreamer
+logdir: seed_round_123/dreamer_center
+checkpoint: checkpoint.ckpt   # ckpt dir (contains 'latest'); relative to logdir
+reward_mode: modern
+notes: "Lifelong center_progress spm10000 preload, seed123"
+# NEW run -> last checkpoint saved (checkpoint.ckpt).
+
+max_throttle: 4.0
+action_repeat: 2

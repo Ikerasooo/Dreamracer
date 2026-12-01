@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<model name="eval_med_1">
+  <static>true</static>
+  <link name="ground_plane">
+    <pose>-0.43611138071792066 -1.952737598148734 0 0 0 0</pose>
+    <collision name="collision">
+      <geometry>
+        <box><size>28.607590189681623 29.226344117756383 0.01</size></box>
+      </geometry>
+      <surface>
+        <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        <contact><ode><kp>1e6</kp><kd>100</kd><min_depth>0.001</min_depth><max_vel>0.01</max_vel></ode></contact>
+      </surface>
+    </collision>
+  </link>
+  <link name="track_visual">
+    <pose>0 0 0 0 0 0</pose>
+    <visual name="visual">
+      <geometry>
+        <mesh><uri>package://deepracer_simulation/meshes/eval_med_1/eval_med_1.dae</uri></mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+</sdf>

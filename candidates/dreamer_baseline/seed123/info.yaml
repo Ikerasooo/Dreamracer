@@ -1,0 +1,10 @@
+name: "Dreamer baseline (seed 123)"
+type: dreamer
+logdir: seed_round_123/dreamer_baseline/20260617_012945_procedural_track_thr4.0_rcomplete_lap3
+checkpoint: checkpoint.ckpt   # ckpt dir (contains 'latest'); relative to logdir
+reward_mode: modern
+notes: "Single-map 200k complete, seed123"
+# NEW run -> last checkpoint saved (checkpoint.ckpt, rolling final).
+
+max_throttle: 4.0
+action_repeat: 2

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<world name="racecar_world">
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+  </plugin>
+  <scene><ambient>0.5 0.5 0.5 1.0</ambient><shadows>0</shadows><sky/></scene>
+  <light type="point" name="Light 1">
+    <pose>0 0 15 0 0 0</pose>
+    <diffuse>0.5 0.5 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular>
+    <attenuation><constant>0.4</constant><linear>0.01</linear><quadratic>0.00</quadratic><range>50</range></attenuation>
+    <direction>0 0 -1</direction><cast_shadows>false</cast_shadows>
+  </light>
+  <include>
+    <uri>package://deepracer_simulation/models/f1_Budapest</uri>
+    <pose>0 0 0 0 0 0</pose>
+    <name>racetrack</name>
+  </include>
+  <gui>
+    <camera name="gzclient_camera">
+      <near>0.10</near><far>5000.00</far>
+      <pose>1.6021428534033548 -20.883510049160492 8 0.0 0.5 1.57</pose>
+    </camera>
+  </gui>
+</world>
+</sdf>

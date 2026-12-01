@@ -1,0 +1,17 @@
+# Eval Suite: eval_med_3
+# Tier: medium | Style: technical | Desired length: 60.0m
+x=0.9106
+y=14.4462
+z=0.05
+yaw=2.8298
+heading_deg=162.1
+track_length=78.91
+seed=20003
+style=technical
+tier=medium
+track_width=1.20
+desired_length=60.00
+min_x=-9.6036
+max_x=11.5722
+min_y=-14.6401
+max_y=15.2758

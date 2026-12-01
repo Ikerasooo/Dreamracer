@@ -1,0 +1,14 @@
+# Imported F1 Track: f1_Monza
+x=-9.9239
+y=-17.4881
+z=0.05
+yaw=1.4730
+heading_deg=84.4
+track_length=133.79
+source=f1tenth_racetracks/Monza/Monza_centerline.csv
+scale=0.300
+track_width=1.20
+min_x=-10.6532
+max_x=19.5207
+min_y=-29.2366
+max_y=22.1467

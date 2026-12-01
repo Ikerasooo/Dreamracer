@@ -1,0 +1,14 @@
+# Imported F1 Track: f1_Spa
+x=-7.1979
+y=23.1815
+z=0.05
+yaw=2.1326
+heading_deg=122.2
+track_length=194.01
+source=f1tenth_racetracks/Spa/Spa_centerline.csv
+scale=0.350
+track_width=1.20
+min_x=-18.8857
+max_x=17.5112
+min_y=-24.4402
+max_y=33.2867

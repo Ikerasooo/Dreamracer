@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<model name="procedural_track">
+  <static>true</static>
+  
+  <!-- Ground collision plane - covers full background arena, 0.5m thick -->
+  <link name="ground_plane">
+    <pose>-0.5 -0.5 -0.2450 0 0 0</pose>
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>36.0 28.0 0.5</size>
+        </box>
+      </geometry>
+      <surface>
+        <friction>
+          <ode>
+            <mu>1.0</mu>
+            <mu2>1.0</mu2>
+          </ode>
+        </friction>
+        <contact>
+          <ode>
+            <kp>1e6</kp>
+            <kd>100</kd>
+            <min_depth>0.001</min_depth>
+            <max_vel>0.01</max_vel>
+          </ode>
+        </contact>
+      </surface>
+    </collision>
+  </link>
+
+  <!-- Track visual only - NO collision on the mesh -->
+  <link name="track_visual">
+    <pose>0 0 0 0 0 0</pose>
+    <visual name="visual">
+      <geometry>
+        <mesh>
+          <uri>package://deepracer_simulation/meshes/procedural_track/procedural_track.dae</uri>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- Background decorations borrowed from 2022_october_open -->
+  <link name="background">
+    <visual name="visual">
+      <pose>0.000 0.000 0 0 0 0</pose>
+      <geometry>
+        <mesh>
+          <uri>package://deepracer_simulation/meshes/2022_october_open/background.dae</uri>
+        </mesh>
+      </geometry>
+    </visual>
+  </link>
+
+</model>
+</sdf>

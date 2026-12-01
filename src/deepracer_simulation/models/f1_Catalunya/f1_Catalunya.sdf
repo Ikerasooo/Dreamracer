@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.4">
+<model name="f1_Catalunya">
+  <static>true</static>
+  <link name="ground_plane">
+    <pose>0.190719969511445 0.9704676922624982 0 0 0 0</pose>
+    <collision name="collision">
+      <geometry>
+        <box><size>33.279803532953366 38.32245705578546 0.01</size></box>
+      </geometry>
+      <surface>
+        <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        <contact><ode><kp>1e6</kp><kd>100</kd><min_depth>0.001</min_depth><max_vel>0.01</max_vel></ode></contact>
+      </surface>
+    </collision>
+  </link>
+  <link name="track_visual">
+    <pose>0 0 0 0 0 0</pose>
+    <visual name="visual">
+      <geometry>
+        <mesh><uri>package://deepracer_simulation/meshes/f1_Catalunya/f1_Catalunya.dae</uri></mesh>
+      </geometry>
+    </visual>
+  </link>
+</model>
+</sdf>

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the Master's thesis below."
+title: "DreamRacer: model-based and model-free reinforcement learning for autonomous racing in ROS 2 and Gazebo"
+type: software
+authors:
+  - family-names: "Moreno Ochoa"
+    given-names: "Iker"
+    email: "ikermor1010@gmail.com"
+    affiliation: "University of Zaragoza"
+repository-code: "https://github.com/Ikerasooo/DreamRacer"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-01
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Analysis of Reinforcement Learning Techniques for Autonomous Driving"
+  authors:
+    - family-names: "Moreno Ochoa"
+      given-names: "Iker"
+  institution:
+    name: "University of Zaragoza"
+  notes: "Master's Degree in Robotics, Graphics and Computer Vision"
+  year: 2026

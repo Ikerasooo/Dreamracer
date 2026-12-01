@@ -1,0 +1,22 @@
+name: "PPO baseline (seed 123)"
+type: ppo
+checkpoint: seed_round_123/ppo_baseline/model_final.zip
+reward_mode: legacy_ppo
+notes: "seed123 did NOT collapse; monitor.csv reward+ep_len rise monotonically to the end (peak r~1670 @~160-177k) -> last/180k checkpoint is the peak (175k is ~equivalent)"
+
+# --- Inference config: EXACTLY the v5 training pipeline (run_ppo_v5.sh) ---
+max_throttle: 5.0
+min_throttle: 0.0
+throttle_scale: 0.3
+steering_mode: angle
+max_steering_angle: 0.785
+image_size: "120,160"
+image_resize_method: bilinear
+step_duration: 0.05
+action_repeat: 1
+pause_physics_per_step: true
+skip_frame_wait: true
+max_realistic_speed_mps: 2.0
+ppo_movement_threshold: 0.5
+rescale_action: true
+frame_stack: 4

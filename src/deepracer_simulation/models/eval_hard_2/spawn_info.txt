@@ -1,0 +1,17 @@
+# Eval Suite: eval_hard_2
+# Tier: hard | Style: technical | Desired length: 80.0m
+x=20.5876
+y=-8.4591
+z=0.05
+yaw=-0.1854
+heading_deg=-10.6
+track_length=139.82
+seed=32002
+style=technical
+tier=hard
+track_width=1.20
+desired_length=80.00
+min_x=-24.4064
+max_x=25.8856
+min_y=-17.8739
+max_y=23.5141
